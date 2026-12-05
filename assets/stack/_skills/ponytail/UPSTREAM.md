@@ -1,0 +1,1 @@
+Upstream source and commit: see `../_vendor/sources.lock.json`, entry `ponytail`. The host-specific argument hint is omitted. The owner replaced response and communication defaults with `_skills/language.md`; coding guidance remains. Project instructions and user authorization take precedence.

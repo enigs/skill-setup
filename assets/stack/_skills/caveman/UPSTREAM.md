@@ -1,0 +1,1 @@
+The project entrypoint now delegates communication and responses to `_skills/language.md`, following the owner’s explicit replacement request. Unmodified upstream source and license provenance remain in `../_vendor/caveman` and `../_vendor/sources.lock.json`.

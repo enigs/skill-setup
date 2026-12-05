@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.cache/
+/_skills/
+_bmad/
+_bmad-output/
+.skill-setup.local.json
+.skill-setup-backups/
+.skill-setup-state/
+.agents/skills/
+.claude/skills/
+.gemini/skills/
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/skills-lock.json
