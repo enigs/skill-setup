@@ -25,7 +25,7 @@ Install [the PRD workflow](skills/prd-workflow/SKILL.md) and [the completion loo
 
 ## BMAD
 
-Read [BMAD setup](references/bmad.md) when BMAD installation or upgrade is requested. **The required version is the latest stable BMAD at setup time.** Run `python3 <this-skill>/scripts/bmad_latest.py` and verify the corresponding official release, then use that version for the installer and every bundled module ref. Historical version numbers in this repository are verification records, not a permanent pin. Preserve legacy modules and artifacts, and follow the official setup and migration guides. Framework installation and planning-artifact migration are separate operations. Do not describe a migration as complete just because new skills exist.
+BMAD is a required part of project onboarding. Read [BMAD setup](references/bmad.md), install it for a new project, or check and update an existing installation within the requested setup scope. **The required version is the latest stable BMAD at setup time.** Run `python3 <this-skill>/scripts/bmad_latest.py` and verify the corresponding official release, then use that version for the installer and every bundled module ref. Historical version numbers in this repository are verification records, not a permanent pin. Preserve legacy modules and artifacts, and follow the official setup and migration guides. Framework installation and planning-artifact migration are separate operations. Do not describe a migration as complete just because new skills exist.
 
 ## Verify
 

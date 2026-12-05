@@ -15,6 +15,8 @@ python3 skill-setup/scripts/setup.py --project-root /path/to/project --apply
 python3 skill-setup/scripts/setup.py --project-root /path/to/project --check
 ```
 
+These commands install and verify the shared skills and memory setup. Complete onboarding with the required BMAD step below; its official setup asks for the project's configuration answers.
+
 An existing Obsidian-compatible vault at `~/Documents/AI-Knowledge` is the default. Pass `--vault /path/to/vault` and optionally `--project-id my-project` to change it. The installer writes a local, ignored `.skill-setup.local.json` with the selected paths. Reuse an existing working tool environment with `--runtime-source /path/to/project/_skills/.runtime`; otherwise the original bootstrap installs missing pinned runtimes.
 
 To install the setup skill through a skills client:
