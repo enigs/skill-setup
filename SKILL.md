@@ -21,7 +21,7 @@ Codex, Claude Code, Gemini CLI and Antigravity receive the same file-based workf
 
 Read [shared-memory](skills/shared-memory/SKILL.md) for the knowledge workflow and [sources](references/sources.md) for upstream versions and licenses. Obsidian's Markdown skills work directly with files. The optional Obsidian CLI requires its desktop app running with CLI enabled. Do not require Sync, Headless, a plugin account, or a gateway for local shared memory.
 
-Install [the PRD workflow](skills/prd-workflow/SKILL.md) and [the completion loop](skills/ralph-loop/SKILL.md) with the baseline skills. Every PRD follows the owner's gated sequence: clarification, PRD, party-mode validation to 100/100, system documentation and interviews, architecture/ERD/function Markdown, screens, full documentation and flow alignment with every screen at 100/100, validated epics, then validated detailed stories grounded in the complete documentation. Each gate uses the completion loop and independent evidence-backed acceptance.
+Install [the PRD workflow](skills/prd-workflow/SKILL.md) and [the completion loop](skills/ralph-loop/SKILL.md) with the baseline skills. Every PRD follows the owner's gated sequence: clarification, PRD, party-mode validation to 100/100, system documentation and interviews, architecture/ERD/function Markdown, design system documentation at 100/100, screens built from it, full documentation and flow alignment with every screen at 100/100, validated epics, then validated detailed stories grounded in the complete documentation. Each gate uses the completion loop and independent evidence-backed acceptance.
 
 ## BMAD
 

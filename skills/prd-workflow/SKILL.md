@@ -1,6 +1,6 @@
 ---
 name: prd-workflow
-description: Run the owner's gated product planning process from PRD through validated screens, epics, and detailed stories, with party-mode review and evidence-backed completion loops. Use for every new PRD or full product planning request.
+description: Run the owner's gated product planning process from PRD through a documented design system, validated screens, epics, and detailed stories, with party-mode review and evidence-backed completion loops. Use for every new PRD or full product planning request.
 ---
 
 # Required product planning workflow
@@ -29,21 +29,29 @@ Create architecture diagrams showing the system boundaries, components, integrat
 
 Create high-level function Markdown for each project or subsystem. Add per-file function documentation where it clarifies a contract or critical flow. Map responsibilities, inputs/outputs, callers, dependencies, permissions, and important failure behavior to actual or proposed source paths. Mark proposed behavior explicitly. Link these documents back to requirements and system flows.
 
-## 4. Screens and complete flow validation
+## 4. Design system documentation
 
-Create the required screens and connected user journeys using the project's design system and selected prototype or application surface. Include the states needed by the documented flows, permissions, and exceptions.
+Document the design system before any screen is created. Screens are built from this documentation, never from ad hoc styling. Start from what exists: the project's current tokens, components, brand assets, and the design brief. Reuse and record them rather than inventing parallel ones. Where the project has none, define the system with the owner and mark each proposed element as proposed.
 
-Validate every screen against the PRD, interviews, technical requirements, app flow, design brief, architecture, ERD, function documentation, and implementation plan. Walk the complete user journeys and verify navigation, transitions, data consistency, and the relevant error and recovery paths. Inspect actual rendered screens and interactions; source code or a screenshot filename alone is insufficient visual evidence.
+Cover, at minimum: color, typography, spacing, radius, elevation, and motion tokens (with light/dark or other theme variants when relevant); layout grid and responsive breakpoints; the component inventory with variants, sizes, and every interactive and data state (default, hover, focus, active, disabled, loading, empty, error, success); form, table, navigation, feedback, and overlay patterns; iconography and imagery rules; accessibility requirements (contrast, focus order, keyboard use, touch targets, labels); and content and tone rules. Name each token and component once and map it to its actual or proposed code location, so screens, stories, and implementation share the same vocabulary. Prefer a versionable format that matches the repository (Markdown plus token files).
+
+Trace the system back to the design brief, app flow, and technical requirements, and note any component a documented flow needs that the system lacks. Validate completeness, internal consistency, accessibility, and fit with the target surface through the acceptance loop. **The design system must pass at 100/100 before screen creation.** A later change to a token or component reopens the checks of every accepted screen that uses it.
+
+## 5. Screens and complete flow validation
+
+Create the required screens and connected user journeys using only the accepted design system and the selected prototype or application surface. A screen needing an element the system lacks sends that element back through design system documentation first. Include the states needed by the documented flows, permissions, and exceptions.
+
+Validate every screen against the PRD, interviews, technical requirements, app flow, design brief, design system, architecture, ERD, function documentation, and implementation plan. Walk the complete user journeys and verify navigation, transitions, data consistency, and the relevant error and recovery paths. Inspect actual rendered screens and interactions; source code or a screenshot filename alone is insufficient visual evidence.
 
 When anything disagrees, reconcile the relevant documents, diagrams, schema, function contracts, and screens, then rerun the affected checks and flow validation. Keep one requirement-to-document-to-screen traceability matrix. **Every required screen and every end-to-end flow must independently pass at 100/100 before epic creation.** An average of screen scores does not pass a failing screen.
 
-## 5. Epics and their validation
+## 6. Epics and their validation
 
 Create epics only after the accepted screen and flow baseline. Derive them from the complete approved documentation and screen set, including architecture, ERD, high-level functions, dependencies, and nonfunctional requirements.
 
 Each epic needs its outcome, scope, requirement/document/screen references, acceptance criteria, dependencies, and verification approach. Validate coverage, consistency, dependency order, and feasibility. Repair gaps and repeat party-mode and independent acceptance until every epic passes at **100/100**. A changed upstream baseline reopens the affected epic checks.
 
-## 6. Detailed stories and their validation
+## 7. Detailed stories and their validation
 
 Create detailed stories from the validated epics and all approved documentation. Each story carries its epic and requirement IDs, relevant screen/flow and diagram references, data and function contracts, permissions, edge cases, dependencies, technical constraints, testable acceptance criteria, and verification plan. Ground proposed file-level tasks in the actual codebase when one exists.
 
