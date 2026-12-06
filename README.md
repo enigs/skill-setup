@@ -37,6 +37,10 @@ Local Markdown access works without an Obsidian account. Obsidian's optional CLI
 
 Always use the latest verified stable BMAD release. Run `python3 skill-setup/scripts/bmad_latest.py`, check the corresponding official release, and follow [the BMAD setup guide](references/bmad.md). Then run the official `bmad setup` and status checks in the project. Existing v6 artifacts and customizations are preserved until their migration plan is approved.
 
+## Loops and connectors
+
+[Loops](references/loops.md) explains how completion loops run in every project. [Obsidian connectors](references/obsidian-connectors.md) covers seeding the vault from an assistant's existing knowledge and connecting Claude, ChatGPT and Codex through Obsidian's official connectors. Update projects installed earlier with `setup.py --project-root <p> --apply --refresh`.
+
 ## Checks
 
 ```sh

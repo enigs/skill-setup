@@ -21,6 +21,8 @@ Codex, Claude Code, Gemini CLI and Antigravity receive the same file-based workf
 
 Read [shared-memory](skills/shared-memory/SKILL.md) for the knowledge workflow and [sources](references/sources.md) for upstream versions and licenses. Obsidian's Markdown skills work directly with files. The optional Obsidian CLI requires its desktop app running with CLI enabled. Do not require Sync, Headless, a plugin account, or a gateway for local shared memory.
 
+Read [loops](references/loops.md) for how loops run in every project and [Obsidian connectors](references/obsidian-connectors.md) for seeding the vault from an assistant's existing knowledge and connecting Claude, ChatGPT and Codex to it. Connector installation is an account-level choice the owner makes.
+
 Install [the PRD workflow](skills/prd-workflow/SKILL.md) and [the completion loop](skills/ralph-loop/SKILL.md) with the baseline skills. Every PRD follows the owner's gated sequence: clarification, PRD, party-mode validation to 100/100, system documentation and interviews, architecture/ERD/function Markdown, design system documentation at 100/100, screens built from it, full documentation and flow alignment with every screen at 100/100, validated epics, then validated detailed stories grounded in the complete documentation. Each gate uses the completion loop and independent evidence-backed acceptance.
 
 ## BMAD
@@ -29,6 +31,6 @@ BMAD is a required part of project onboarding. Read [BMAD setup](references/bmad
 
 ## Verify
 
-Run the setup again with `--check`. Check skill discovery, shared-vault paths, and Graphify runtime availability. Test memory with a temporary vault before touching user notes. Build a code graph only for the project being worked on, then query one actual code relationship and inspect its source. Large workspaces can build their graphs when relevant work starts.
+Run the setup again with `--check`. To bring a project that already has older copies of the owned skills up to date, run `--apply --refresh`: it saves every replaced file under `.skill-setup-backups/` first. Check skill discovery, shared-vault paths, and Graphify runtime availability. Test memory with a temporary vault before touching user notes. Build a code graph only for the project being worked on, then query one actual code relationship and inspect its source. Large workspaces can build their graphs when relevant work starts.
 
 Report installed skills, BMAD runtime versions, checks, backup locations, unavailable tools, and any pending migration or configuration. Never claim every model shares unsaved chat history: continuity comes from reading and saving the shared notes.

@@ -58,6 +58,22 @@ class SetupTest(unittest.TestCase):
         self.assertTrue(self.install()['installed'])
         self.assertEqual(before, self.files())
 
+    def test_refresh_replaces_stale_owned_skills_after_saving_them(self):
+        self.project.mkdir()
+        self.assertTrue(self.install()['installed'])
+        stale = self.project / '_skills/prd-workflow/SKILL.md'
+        stale.write_text('stale copy\n')
+        custom = self.project / '_skills/prd-workflow/notes.md'
+        custom.write_text('project note\n')
+        self.assertTrue(self.install()['installed'])
+        self.assertEqual('stale copy\n', stale.read_text())
+        self.assertTrue(setup.apply(self.project, self.config(), self.runtime, refresh=True)['installed'])
+        self.assertEqual((REPO / 'skills/prd-workflow/SKILL.md').read_text(), stale.read_text())
+        self.assertEqual('project note\n', custom.read_text())
+        saved = list((self.project / '.skill-setup-backups').rglob('prd-workflow/SKILL.md'))
+        self.assertEqual(['stale copy\n'], [p.read_text() for p in saved])
+        self.assertTrue((self.project / '_skills/skill-setup/references/loops.md').is_file())
+
     def test_conflict_stops_before_installation(self):
         path = self.project / '.agents/skills/graphify'
         path.mkdir(parents=True)

@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 SOURCE = Path(__file__).resolve().parents[1]
 STACK = SOURCE / 'assets/stack/_skills'
@@ -54,7 +55,8 @@ def conflicts(root):
     return result
 
 
-def copy_missing(source, target):
+def copy_missing(source, target, backup=None):
+    """Copy files that are absent. With a backup folder, also replace differing files after saving them."""
     if source.resolve() == target.resolve():
         return
     for base, dirs, files in os.walk(source):
@@ -73,6 +75,11 @@ def copy_missing(source, target):
             if not dest.exists() and not dest.is_symlink():
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dest)
+            elif backup and dest.is_file() and not dest.is_symlink() and dest.read_bytes() != src.read_bytes():
+                saved = backup / dest.relative_to(backup.parent.parent)
+                saved.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(dest, saved)
+                shutil.copy2(src, dest)
 
 
 def create(path, text):
@@ -89,7 +96,7 @@ Before responding, read `_skills/language.md`. At project start, apply `_skills/
 
 Use `_skills/skill-setup/SKILL.md` for onboarding or repairing this setup. Run `python3 _skills/veyrenth-dev-stack/scripts/install.py --project-root .` to check and install missing baseline components. Preserve project-specific instructions, existing work, curated notes and BMAD artifacts. Keep native assistant logins. Account connections and optional gateway routing require their own explicit selection.
 
-For every PRD request, apply `_skills/prd-workflow/SKILL.md`: clarify first, validate the PRD in party mode to 100/100, document and interview the system, create architecture/ERD/function Markdown, document the design system to 100/100 before creating any screen, create and align screens and flows to 100/100, then validate epics and detailed stories against all approved documentation. Use `_skills/ralph-loop/SKILL.md` at each gate for independent review, corrections, and evidence-backed acceptance. New BMAD setups and upgrades use the latest verified stable release.
+For every PRD request, apply `_skills/prd-workflow/SKILL.md`: clarify first, validate the PRD in party mode to 100/100, document and interview the system, create architecture/ERD/function Markdown, document the design system to 100/100 before creating any screen, create and align screens and flows to 100/100, then validate epics and detailed stories against all approved documentation. Use `_skills/ralph-loop/SKILL.md` at each gate for independent review, corrections, and evidence-backed acceptance; `_skills/skill-setup/references/loops.md` describes how loops run in every project. New BMAD setups and upgrades use the latest verified stable release.
 
 Project knowledge namespace: `{config['knowledge']}` in the locally configured Obsidian vault. Save verified decisions and bounded handoffs there. Read relevant notes at startup and update the wiki index and log after meaningful changes. Use the official Obsidian file-format skills when editing notes, Bases or Canvas files.
 {END}'''
@@ -159,7 +166,7 @@ def check(root, config):
     return result
 
 
-def apply(root, config, runtime_source=None):
+def apply(root, config, runtime_source=None, refresh=False):
     collisions = conflicts(root)
     if collisions:
         raise ValueError('Existing discovery entries need a merge: ' + ', '.join(collisions))
@@ -175,9 +182,10 @@ def apply(root, config, runtime_source=None):
     create(root / '_skills/language.md', (STACK / 'language.md').read_text())
     for name in OBS_SKILLS:
         copy_missing(SOURCE / 'assets/obsidian/skills' / name, root / '_skills' / name)
+    backup = root / '.skill-setup-backups' / time.strftime('%Y%m%dT%H%M%S') if refresh else None
     for name in OWN_SKILLS:
-        copy_missing(SOURCE / 'skills' / name, root / '_skills' / name)
-    copy_missing(SOURCE, skill_target(root, 'skill-setup'))
+        copy_missing(SOURCE / 'skills' / name, root / '_skills' / name, backup)
+    copy_missing(SOURCE, skill_target(root, 'skill-setup'), backup)
     candidates = [runtime_source, SOURCE / '_skills/.runtime', SOURCE.parent / '.runtime']
     for name, binary in [('graphify', 'bin/graphify'), ('omniroute', 'node_modules/.bin/omniroute')]:
         dest = root / '_skills/.runtime' / name
@@ -211,11 +219,15 @@ def main():
     parser.add_argument('--vault', type=Path)
     parser.add_argument('--project-id')
     parser.add_argument('--runtime-source', type=Path)
+    parser.add_argument('--refresh', action='store_true',
+                        help='With --apply, replace this project\'s copies of the owned skills with the current versions, saving the old files first.')
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument('--plan', action='store_true')
     modes.add_argument('--apply', action='store_true')
     modes.add_argument('--check', action='store_true')
     args = parser.parse_args()
+    if args.refresh and not args.apply:
+        parser.error('--refresh needs --apply.')
     root = args.project_root.expanduser().resolve()
     if root in {Path.home(), Path(root.anchor)}:
         parser.error('Choose an explicit project folder, not the home or filesystem root.')
@@ -229,7 +241,7 @@ def main():
                                   'managed instructions', 'local vault configuration', 'knowledge scaffold'],
                       'bmad': 'separate official installation and setup; see references/bmad.md'}
         else:
-            result = apply(root, config, args.runtime_source) if args.apply else check(root, config)
+            result = apply(root, config, args.runtime_source, args.refresh) if args.apply else check(root, config)
         print(json.dumps(result, indent=2))
         return 0 if args.plan or result['installed'] else 1
     except (OSError, ValueError, subprocess.CalledProcessError) as error:

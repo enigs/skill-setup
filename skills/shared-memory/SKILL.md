@@ -13,6 +13,10 @@ Read `.skill-setup.local.json` at the workspace root for the vault path and proj
 2. For code relationships, query the project's Graphify index using `_skills/veyrenth-dev-stack/scripts/stack.py graph-query "<topic>"`. If absent or stale for the relevant source, build it with `graph-build`. Read actual definitions and callers before changing code. Notes and inferred graph edges are navigation aids; source files and tests establish behavior.
 3. Choose one assistant to own each edit scope. Before switching assistants, save the exact files, current state, evidence paths, open questions, and next action. Native assistant logins stay in their own tools. Gateway routing is optional and requires an explicitly chosen connection.
 
+## Seed from existing knowledge
+
+When the owner wants an assistant's existing knowledge in the vault, follow [seeding](../../references/obsidian-connectors.md): the owner exports and reviews the text, it is saved unchanged under `raw/`, then ingested into the wiki. Never fabricate an export or read chat history you were not given.
+
 ## Maintain a Karpathy-style wiki
 
 The shared project folder contains:
