@@ -74,6 +74,25 @@ class SetupTest(unittest.TestCase):
         self.assertEqual(['stale copy\n'], [p.read_text() for p in saved])
         self.assertTrue((self.project / '_skills/skill-setup/references/loops.md').is_file())
 
+    def test_story_first_workflow_and_template_reach_all_assistants(self):
+        self.project.mkdir()
+        for name in ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md']:
+            (self.project / name).write_text('Keep this project rule.\n')
+        self.install()
+        template = Path('references/story-spec-template.md')
+        for folder in setup.DISCOVERY:
+            installed = self.project / folder / 'prd-workflow'
+            self.assertEqual((REPO / 'skills/prd-workflow' / template).read_bytes(),
+                             (installed / template).read_bytes())
+        for name in ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md']:
+            text = (self.project / name).read_text()
+            self.assertTrue(text.startswith('Keep this project rule.\n'))
+            managed = text.split(setup.START, 1)[1].split(setup.END, 1)[0]
+            self.assertLess(managed.index('complete and validate epics and detailed stories'),
+                            managed.index('embed annotated wireframe images'))
+            self.assertIn('conditional visibility', managed)
+            self.assertIn('before implementing screens', managed)
+
     def test_conflict_stops_before_installation(self):
         path = self.project / '.agents/skills/graphify'
         path.mkdir(parents=True)

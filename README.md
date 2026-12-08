@@ -4,7 +4,7 @@ Reusable onboarding for Codex, Claude Code, Gemini CLI, Antigravity, and other a
 
 It brings the existing language, Ponytail, Caveman, Graphify and OmniRoute setup into a project, adds official Obsidian skills, and gives the assistants one Karpathy-style project wiki and handoff workflow. Native provider sign-ins remain in their existing tools.
 
-It also installs the owner's [PRD workflow](skills/prd-workflow/SKILL.md) and [completion loop](skills/ralph-loop/SKILL.md). Planning moves through PRD and party review, system documentation/interviews, diagrams and function documentation, design system documentation, validated screens and flows, validated epics, and detailed stories. Each gate repeats review and correction until its evidence-backed 100/100 acceptance.
+It also installs the owner's [PRD workflow](skills/prd-workflow/SKILL.md) and [completion loop](skills/ralph-loop/SKILL.md). Planning moves through PRD and party review, system documentation/interviews, diagrams and function documentation, design system documentation, complete epics and detailed stories, embedded annotated wireframes with control/state/visibility specifications, and whole-flow acceptance before screen implementation. Rendered screens are then built and independently validated against the accepted specification. Each gate repeats review and correction until its evidence-backed 100/100 acceptance.
 
 ## New project
 

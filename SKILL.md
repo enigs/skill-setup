@@ -23,7 +23,7 @@ Read [shared-memory](skills/shared-memory/SKILL.md) for the knowledge workflow a
 
 Read [loops](references/loops.md) for how loops run in every project and [Obsidian connectors](references/obsidian-connectors.md) for seeding the vault from an assistant's existing knowledge and connecting Claude, ChatGPT and Codex to it. Connector installation is an account-level choice the owner makes.
 
-Install [the PRD workflow](skills/prd-workflow/SKILL.md) and [the completion loop](skills/ralph-loop/SKILL.md) with the baseline skills. Every PRD follows the owner's gated sequence: clarification, PRD, party-mode validation to 100/100, system documentation and interviews, architecture/ERD/function Markdown, design system documentation at 100/100, screens built from it, full documentation and flow alignment with every screen at 100/100, validated epics, then validated detailed stories grounded in the complete documentation. Each gate uses the completion loop and independent evidence-backed acceptance.
+Install [the PRD workflow](skills/prd-workflow/SKILL.md) and [the completion loop](skills/ralph-loop/SKILL.md) with the baseline skills. Every PRD follows the owner's gated sequence: clarification, PRD, party-mode validation to 100/100, system documentation and interviews, architecture/ERD/function Markdown, design system documentation at 100/100, complete validated epics and detailed stories, annotated wireframe images embedded in UI stories with explicit control and conditional-visibility behavior, whole-flow specification acceptance at 100/100, then screen implementation and independent rendered-screen validation against that accepted baseline. Each gate uses the completion loop and independent evidence-backed acceptance.
 
 ## BMAD
 

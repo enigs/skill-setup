@@ -29,9 +29,9 @@ One run directory per task, in the project's ignored state area (`_skills/.state
 
 ## The cycle
 
-1. Write the task and criteria. Agree the rubric before scoring.
-2. Worker implements. Run local, deterministic checks first (tests, lint, build). Do not spend an inference call on a shell command.
-3. A fresh validator inspects the actual artifacts, including rendered screens for visual work, and scores every criterion. 100/100 means all criteria pass on current evidence with no blocking finding.
+1. Write the task and criteria. Agree the rubric before scoring. Identify the artifact under review: requirements, stories, wireframes/flows, or implemented screens. A planning loop edits its documents and images, not application screens.
+2. Worker produces or corrects the scoped artifact. Run local, deterministic checks first (tests, lint, build). Do not spend an inference call on a shell command.
+3. A fresh validator inspects the actual artifacts, including annotated wireframe images during planning and rendered screens during implementation, and scores every criterion. 100/100 means all criteria pass on current evidence with no blocking finding.
 4. Send focused correction tickets for failures. Re-run the relevant checks and earlier passes for regressions.
 5. After repeated failures, diagnose the cause and change the approach. Do not sweep parameters or restart with a fresh budget.
 6. Finish when the validator accepts and the coordinator verifies. Save durable findings and a handoff in the project's Obsidian wiki.
@@ -50,4 +50,4 @@ Local scripts for repeatable checks. Hash inputs and reuse unchanged results. Gi
 
 ## Where it plugs in
 
-PRD gates 1 to 7 each run this loop. For other work, start one when the owner asks, using the same files and roles.
+PRD gates 1 to 7 each run this loop. Complete epics/stories first, then accept their annotated wireframes, control/visibility specifications, and complete journeys before screen implementation. Planning acceptance and implementation acceptance are separate. Existing work is preserved when switching order; pause the old implementation scope and create a new planning checkpoint instead of changing its immutable criteria. For other work, start one when the owner asks, using the same files and roles.
